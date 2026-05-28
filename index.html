@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给你的一封信</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        /* 文字排版与打字机效果 */
+        .text-container {
+            font-size: 1.3rem;
+            color: #d81b60;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 40px;
+            min-height: 120px;
+            font-weight: bold;
+        }
+
+        /* 爱心容器与渐显动画 */
+        .heart-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            animation-delay: 5.5s; /* 在文字打完后显现 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 动态跳动的爱心 */
+        .heart {
+            position: absolute;
+            width: 100px;
+            height: 90px;
+            animation: heartbeat 1.2s infinite;
+        }
+        .heart:before,
+        .heart:after {
+            position: absolute;
+            content: "";
+            left: 50px;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            background: #ff1744;
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* 爱心中间的名字 */
+        .heart-text {
+            position: absolute;
+            z-index: 10;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            /* 让文字跟着心跳一起微微放大缩小 */
+            animation: heartbeat 1.2s infinite; 
+            /* 稍微向上修正位置，视觉上更居中 */
+            margin-top: -10px; 
+        }
+
+        /* 动画帧定义 */
+        @keyframes heartbeat {
+            0% { transform: scale(0.95); }
+            5% { transform: scale(1.1); }
+            39% { transform: scale(0.85); }
+            45% { transform: scale(1.05); }
+            60% { transform: scale(0.95); }
+            100% { transform: scale(0.95); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text-container" id="typewriter"></div>
+
+    <div class="heart-container">
+        <div class="heart"></div>
+        <div class="heart-text">小谜</div>
+    </div>
+
+    <script>
+        const text = "喜欢你只是开始，\n爱你不会结束，\n想跟你永远在一起。";
+        const container = document.getElementById('typewriter');
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                if (text.charAt(index) === '\n') {
+                    container.innerHTML += '<br>';
+                } else {
+                    container.innerHTML += text.charAt(index);
+                }
+                index++;
+                setTimeout(type, 150); // 控制打字速度（毫秒）
+            }
+        }
+
+        // 页面加载后 1 秒开始打字
+        window.onload = () => {
+            setTimeout(type, 1000);
+        };
+    </script>
+</body>
+</html>
